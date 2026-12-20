@@ -5,6 +5,15 @@ This project formalizes **Theorem 1** of Alexander Clow, Sean Kim and Ladislav S
 *Electronic Journal of Combinatorics* 33(2), P2.41 (2026).
 The [preprint](https://arxiv.org/abs/2511.13693v2) numbers it Theorem 1.1.
 
+## Earlier formalization
+
+Google DeepMind's [formal-papers-2025 project](https://github.com/google-deepmind/formal-papers-2025/blob/e6720d19c303b72fdea348bdc7aa3445a0a095cf/arxiv/2511.13693/Papers/arxiv_2511_13693/DegenerateSubgraphs.lean#L436-L477)
+already contains a Lean proof of both bounds and the partition in
+`thm_main_degen`. We found that proof after submitting our initial snapshot.
+We developed this implementation independently from the paper. It expresses
+both bounds over natural numbers and proves the partition by induction on
+finite vertex sets. We make no claim of priority.
+
 ## Statement
 
 A finite simple graph is $d$-degenerate if each nonempty vertex subset has a

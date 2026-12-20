@@ -29,7 +29,14 @@ sources:
     license: "CC-BY-4.0"
     author_endorsement: not-contacted
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2025/blob/e6720d19c303b72fdea348bdc7aa3445a0a095cf/arxiv/2511.13693/Papers/arxiv_2511_13693/DegenerateSubgraphs.lean#L436-L477"
+    relationship: independent
+    note: >-
+      Google DeepMind's formal-papers-2025 includes thm_main_degen for both
+      bounds and the partition. We located this earlier Lean formalization
+      after submitting our initial snapshot. Our proof was developed
+      independently from the paper and uses no code from that project.
 
 status:
   scope: >-
