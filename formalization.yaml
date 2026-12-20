@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Large degenerate induced subgraphs in sparse graphs"
+  description: >-
+    We formalize Theorem 1 of Clow, Kim and Stacho (2026). For natural numbers
+    d < k and a finite k-degenerate simple graph G on n vertices, let α_d(G)
+    denote the maximum order of an induced d-degenerate subgraph. We prove
+    α_d(G) ≥ max{(d + 1)n / (k + d + 1), n − α_{k−d−1}(G)} and partition
+    the vertices into two sets inducing d-degenerate and (k − d − 1)-degenerate
+    subgraphs, respectively.
+  authors: ["sehoon-prolly"]
+  responsible_maintainers: ["sehoon-prolly"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C35"]
+
+sources:
+  - title: "A Note on Large Degenerate Induced Subgraphs in Sparse Graphs"
+    authors: ["Alexander Clow", "Sean Kim", "Ladislav Stacho"]
+    id: "https://doi.org/10.37236/14959"
+    type: paper
+    location: "Electronic Journal of Combinatorics 33(2), P2.41 (2026), Theorem 1 and Section 2"
+    relationship: formalizes
+    note: "Both bounds and the vertex partition. The preprint arXiv:2511.13693v2 numbers this Theorem 1.1."
+    license: "CC-BY-4.0"
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All conclusions of Theorem 1, including the empty graph. The subsequent
+    results about graphs on surfaces are outside the scope of this project.
+    The one deliberate statement hole in Challenge is excluded from proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents wrote the Lean proof and Python experiments, inspected
+        Mathlib, built the proof with Lake, checked its axiom dependencies and
+        replayed Solution with leanchecker.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Apple Silicon Mac for local checks"
+      prompting_notes: "Formalize both bounds and the partition, with reproducible finite graph tests."
+  spend_usd: "not tracked"
+  notes: >-
+    The repository owner directed the project. Codex proposed the source,
+    wrote the statement and proof, and implemented the finite checks.
+
+fidelity:
+  divergences: >-
+    The two inequalities clear a positive denominator and move the subtracted
+    maximum to the other side. Testing induced vertex subsets suffices because
+    deleting edges only decreases degrees. Vertex equality and adjacency have
+    decidable instances, available classically for every finite simple graph.
+    The two greedy arguments use separate inductions.
+
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    Codex checked the hypotheses, both inequalities and the partition against the source.
+    Independent human review is pending.
+
+alignment:
+  namespace: InducedDegeneracy
+  statements:
+    - source: "Theorem 1"
+      lean: InducedDegeneracy.clow_kim_stacho
+      module: Solution
+      status: proved
+      note: "One conjunction records both lower bounds on alpha and a disjoint partition covering all vertices."
+
+acknowledgements: "Lean, Mathlib and the Palomar starter template."
