@@ -1,5 +1,7 @@
 # Large degenerate induced subgraphs in sparse graphs
 
+Lean formalization by **Sehoon Kim** with OpenAI Codex. See [authorship and automation](formalization.yaml).
+
 This project formalizes **Theorem 1** of Alexander Clow, Sean Kim and Ladislav Stacho,
 [*A Note on Large Degenerate Induced Subgraphs in Sparse Graphs*](https://doi.org/10.37236/14959),
 *Electronic Journal of Combinatorics* 33(2), P2.41 (2026).

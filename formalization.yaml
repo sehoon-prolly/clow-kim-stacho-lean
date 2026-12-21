@@ -10,8 +10,8 @@ project:
     α_d(G) ≥ max{(d + 1)n / (k + d + 1), n − α_{k−d−1}(G)} and partition
     the vertices into two sets inducing d-degenerate and (k − d − 1)-degenerate
     subgraphs, respectively.
-  authors: ["sehoon-prolly"]
-  responsible_maintainers: ["sehoon-prolly"]
+  authors: ["Sehoon Kim"]
+  responsible_maintainers: ["Sehoon Kim"]
   license: "Apache-2.0"
 
 classification:
